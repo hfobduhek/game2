@@ -1,1 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>クリックゲーム</title>
 
+<style>
+body{
+    font-family: sans-serif;
+    text-align:center;
+    background:#f0f8ff;
+    padding-top:50px;
+}
+
+button{
+    font-size:24px;
+    padding:15px 30px;
+    border:none;
+    border-radius:10px;
+    background:#ff7aa2;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff4f85;
+}
+
+#score{
+    font-size:40px;
+    margin:20px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>あみのクリックゲーム 🎮</h1>
+
+<div id="score">0</div>
+
+<button onclick="clickGame()">クリック！</button>
+
+<p id="message">たくさんクリックしてね！</p>
+
+<script>
+let score = 0;
+
+function clickGame(){
+    score++;
+    document.getElementById("score").textContent = score;
+
+    if(score >= 50){
+        document.getElementById("message").textContent = "すごい！ゲームマスター！";
+    }else if(score >= 30){
+        document.getElementById("message").textContent = "めっちゃ早い！";
+    }else if(score >= 10){
+        document.getElementById("message").textContent = "いい感じ！";
+    }
+}
+</script>
+
+</body>
+</html>
